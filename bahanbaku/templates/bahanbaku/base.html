@@ -1,0 +1,188 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}Dashboard{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'css/bootstrap.min.css' %}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+    body {
+        margin: 0;
+        font-family: 'Segoe UI', sans-serif;
+        background-color: #f8f9fa;
+    }
+
+    .sidebar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        height: 100vh;
+        width: 260px;
+        background-color: #116ecc;
+        color: #fff;
+        padding-top: 20px;
+        overflow-y: auto;
+        box-shadow: 2px 0 10px rgba(0, 0, 0, 0.1);
+        border-top-right-radius: 12px;
+        border-bottom-right-radius: 12px;
+    }
+
+    .sidebar h4 {
+        text-align: center;
+        padding-bottom: 20px;
+        border-bottom: 1px solid rgba(255,255,255,0.2);
+        margin-bottom: 20px;
+    }
+
+    .sidebar a {
+        color: #e3f2fd;
+        text-decoration: none;
+        display: block;
+        padding: 10px 20px;
+        transition: 0.2s;
+        border-radius: 8px;
+        margin: 4px 10px;
+    }
+
+    .sidebar a:hover {
+        background-color: #0e5bb5;
+        color: #ffffff;
+    }
+
+    .dropdown-toggle {
+        cursor: pointer;
+        position: relative;
+    }
+
+    .dropdown-toggle::after {
+        content: "\f107";
+        font-family: "Font Awesome 6 Free";
+        font-weight: 900;
+        position: absolute;
+        right: 20px;
+        top: 50%;
+        transform: translateY(-50%);
+        transition: transform 0.3s ease;
+    }
+
+    .dropdown.open > .dropdown-toggle::after {
+        transform: translateY(-50%) rotate(180deg);
+    }
+
+    .submenu {
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.3s ease;
+        background-color: #1976d2;
+        border-radius: 8px;
+        margin: 0 10px 10px;
+    }
+
+    .dropdown.open .submenu {
+        max-height: 500px;
+    }
+
+    .submenu a {
+        padding-left: 40px;
+        color: #e3f2fd;
+    }
+
+    .main-content {
+        margin-left: 260px;
+        padding: 30px;
+    }
+
+    @media (max-width: 768px) {
+        .sidebar {
+            position: relative;
+            width: 100%;
+            height: auto;
+            border-radius: 0;
+        }
+        .main-content {
+            margin-left: 0;
+        }
+    }
+</style>
+</head>
+<body>
+
+<div class="sidebar">
+    <h4><i class="fa fa-tachometer-alt"></i> Dashboard</h4>
+
+    <div class="dropdown">
+        <a class="dropdown-toggle" onclick="toggleMenu(this)"> <i class="fa fa-plus-square"></i> Tambah Data </a>
+        <div class="submenu">
+            <a href="{% url 'tambah_barang' %}"><i class="fa fa-box"></i> Tambah Barang</a>
+            <a href="{% url 'supplier_list' %}"><i class="fa fa-truck"></i> Supplier List</a>
+            <a href="{% url 'tambah_quality' %}"><i class="fa fa-star"></i> Tambah Quality</a>
+            <a href="{% url 'tambah_produksi' %}"><i class="fa fa-industry"></i> Tambah Produksi</a>
+        </div>
+    </div>
+
+    <div class="dropdown">
+        <a class="dropdown-toggle" onclick="toggleMenu(this)"> <i class="fa fa-list"></i> Daftar Data </a>
+        <div class="submenu">
+            <a href="{% url 'daftar_barang' %}"><i class="fa fa-boxes"></i> Daftar Barang</a>
+            <a href="{% url 'daftar_supplier' %}"><i class="fa fa-truck-moving"></i> Daftar Supplier</a>
+            <a href="{% url 'daftar_quality' %}"><i class="fa fa-certificate"></i> Daftar Quality</a>
+            <a href="{% url 'daftar_produksi' %}"><i class="fa fa-cogs"></i> Daftar Produksi</a>
+        </div>
+    </div>
+
+    <div class="dropdown">
+        <a class="dropdown-toggle" onclick="toggleMenu(this)"> <i class="fa fa-upload"></i> Tambah Transaksi </a>
+        <div class="submenu">
+            <a href="{% url 'tambah_barang_masuk' %}"><i class="fa fa-arrow-down"></i> Barang Masuk</a>
+            <a href="{% url 'tambah_barang_keluar' %}"><i class="fa fa-arrow-up"></i> Barang Keluar</a>
+            <a href="{% url 'tambah_hasil_produksi' %}"><i class="fa fa-check-square"></i> Hasil Produksi</a>
+        </div>
+    </div>
+
+    <div class="dropdown">
+        <a class="dropdown-toggle" onclick="toggleMenu(this)"> <i class="fa fa-database"></i> Daftar Transaksi </a>
+        <div class="submenu">
+            <a href="{% url 'daftar_barang_masuk' %}"><i class="fa fa-download"></i> Barang Masuk</a>
+            <a href="{% url 'daftar_barang_keluar' %}"><i class="fa fa-upload"></i> Barang Keluar</a>
+            <a href="{% url 'daftar_hasil_produksi' %}"><i class="fa fa-industry"></i> Hasil Produksi</a>
+        </div>
+    </div>
+
+    <div class="dropdown">
+        <a class="dropdown-toggle" onclick="toggleMenu(this)"> <i class="fa fa-chart-bar"></i> Rekap </a>
+        <div class="submenu">
+            <a href="{% url 'rekap_barang_masuk' %}"><i class="fa fa-arrow-down"></i> Rekap Masuk</a>
+            <a href="{% url 'rekap_barang_keluar' %}"><i class="fa fa-arrow-up"></i> Rekap Keluar</a>
+            <a href="{% url 'rekap_bulanan_hasil' %}"><i class="fa fa-calendar-alt"></i> Rekap Bulanan</a>
+        </div>
+    </div>
+
+    <div class="dropdown">
+        <a class="dropdown-toggle" onclick="toggleMenu(this)"> <i class="fa fa-warehouse"></i> Stok </a>
+        <div class="submenu">
+            <a href="{% url 'daftar_stok_proses' %}"><i class="fa fa-tasks"></i> Stok Proses</a>
+            <a href="{% url 'daftar_stok' %}"><i class="fa fa-box-open"></i> Stok Final</a>
+        </div>
+    </div>
+</div>
+
+<div class="main-content">
+</div>
+
+<script>
+    function toggleMenu(element) {
+        const parent = element.parentElement;
+        parent.classList.toggle('open');
+
+        // Close other open dropdowns
+        document.querySelectorAll('.dropdown').forEach(drop => {
+            if (drop !== parent) {
+                drop.classList.remove('open');
+            }
+        });
+    }
+</script>
+
+</body>
+</html>

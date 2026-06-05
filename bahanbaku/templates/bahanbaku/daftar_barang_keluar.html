@@ -1,0 +1,1025 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Daftar Barang Keluar</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <style>
+      body {
+          margin: 0;
+          font-family: 'Segoe UI', sans-serif;
+          background: white;
+          position: relative;
+          overflow-x: hidden;
+      }
+  
+      /* Animated Background Elements */
+      .bg-elements {
+          position: fixed;
+          top: 0;
+          left: 0;
+          width: 100%;
+          height: 100%;
+          overflow: hidden;
+          z-index: 0;
+          pointer-events: none;
+      }
+  
+      .floating-shape {
+          position: absolute;
+          background: rgba(30, 60, 114, 0.05);
+          border-radius: 50%;
+          animation: float 8s ease-in-out infinite;
+      }
+  
+      .shape-1 {
+          width: 60px;
+          height: 60px;
+          top: 15%;
+          right: 10%;
+          animation-delay: 0s;
+      }
+  
+      .shape-2 {
+          width: 80px;
+          height: 80px;
+          bottom: 20%;
+          right: 20%;
+          animation-delay: 2s;
+      }
+  
+      .shape-3 {
+          width: 40px;
+          height: 40px;
+          top: 60%;
+          right: 5%;
+          animation-delay: 4s;
+      }
+  
+      @keyframes float {
+          0%, 100% { transform: translateY(0px) rotate(0deg); opacity: 0.5; }
+          50% { transform: translateY(-15px) rotate(180deg); opacity: 0.8; }
+      }
+  
+      .sidebar {
+          position: fixed;
+          top: 0;
+          left: 0;
+          height: 100vh;
+          width: 260px;
+          background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+          color: #fff;
+          padding-top: 20px;
+          overflow-y: auto;
+          box-shadow: 2px 0 20px rgba(0, 0, 0, 0.2);
+          border-top-right-radius: 12px;
+          border-bottom-right-radius: 12px;
+          z-index: 1000;
+      }
+  
+      .sidebar h4 {
+          text-align: center;
+          padding-bottom: 20px;
+          border-bottom: 1px solid rgba(255,255,255,0.2);
+          margin-bottom: 20px;
+          font-weight: 600;
+          text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+      }
+  
+      .sidebar a {
+          color: #e3f2fd;
+          text-decoration: none;
+          display: block;
+          padding: 12px 20px;
+          transition: 0.3s;
+          border-radius: 8px;
+          margin: 4px 10px;
+          position: relative;
+          overflow: hidden;
+      }
+  
+      .sidebar a:hover {
+          background: rgba(255, 255, 255, 0.15);
+          color: #ffffff;
+          transform: translateX(5px);
+          box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+      }
+  
+      .sidebar a::before {
+          content: '';
+          position: absolute;
+          top: 0;
+          left: -100%;
+          width: 100%;
+          height: 100%;
+          background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+          transition: left 0.5s;
+      }
+  
+      .sidebar a:hover::before {
+          left: 100%;
+      }
+  
+      .dropdown-toggle {
+          cursor: pointer;
+          position: relative;
+      }
+  
+      .dropdown-toggle::after {
+          content: "\f107";
+          font-family: "Font Awesome 6 Free";
+          font-weight: 900;
+          position: absolute;
+          right: 20px;
+          top: 50%;
+          transform: translateY(-50%);
+          transition: transform 0.3s ease;
+      }
+  
+      .dropdown.open > .dropdown-toggle::after {
+          transform: translateY(-50%) rotate(180deg);
+      }
+  
+      .submenu {
+          max-height: 0;
+          overflow: hidden;
+          transition: max-height 0.3s ease;
+          background: rgba(255, 255, 255, 0.1);
+          border-radius: 8px;
+          margin: 0 10px 10px;
+          backdrop-filter: blur(10px);
+      }
+  
+      .dropdown.open .submenu {
+          max-height: 500px;
+      }
+  
+      .submenu a {
+          padding-left: 40px;
+          color: #e3f2fd;
+          font-size: 0.9rem;
+      }
+  
+      .main-content {
+          margin-left: 260px;
+          padding: 30px;
+          position: relative;
+          z-index: 1;
+          min-height: 100vh;
+      }
+  
+      @media (max-width: 768px) {
+          .sidebar {
+              position: relative;
+              width: 100%;
+              height: auto;
+              border-radius: 0;
+          }
+          .main-content {
+              margin-left: 0;
+          }
+      }
+  
+      h2 {
+          color: #1e3c72;
+          font-weight: 600;
+          text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+          margin-bottom: 30px;
+          position: relative;
+      }
+  
+      h2::after {
+          content: '';
+          position: absolute;
+          bottom: -10px;
+          left: 0;
+          width: 60px;
+          height: 3px;
+          background: linear-gradient(90deg, #1e3c72, transparent);
+          border-radius: 2px;
+      }
+  
+      .btn-primary,
+      .btn-success,
+      .btn-outline-success {
+          background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%) !important;
+          border: none !important;
+          color: white !important;
+          border-radius: 10px;
+          transition: all 0.3s ease;
+          box-shadow: 0 4px 8px rgba(30, 60, 114, 0.3);
+      }
+  
+      .btn-outline-success:hover {
+          background: linear-gradient(135deg, #152a5a 0%, #1e3c72 100%) !important;
+          transform: translateY(-2px);
+          box-shadow: 0 6px 12px rgba(30, 60, 114, 0.4);
+      }
+  
+      .table {
+          background: rgba(255, 255, 255, 0.95);
+          border: none;
+          border-radius: 15px;
+          overflow: hidden;
+          box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+          backdrop-filter: blur(10px);
+      }
+  
+      .table thead {
+          background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+          color: white;
+      }
+  
+      .table thead th {
+          border: none;
+          padding: 15px;
+          font-weight: 600;
+          text-shadow: 0 1px 2px rgba(0,0,0,0.3);
+      }
+  
+      .table tbody tr:hover {
+          background: rgba(30, 60, 114, 0.1);
+          transform: translateY(-2px);
+          transition: all 0.3s ease;
+          box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+      }
+  
+      .table tbody td {
+          border: none;
+          border-bottom: 1px solid rgba(0,0,0,0.1);
+          padding: 12px 15px;
+          vertical-align: middle;
+      }
+  
+      .table tbody tr:last-child td {
+          border-bottom: none;
+      }
+  
+      .form-control {
+          border: 2px solid rgba(30, 60, 114, 0.3);
+          border-radius: 10px;
+          background: rgba(255, 255, 255, 0.9);
+          transition: all 0.3s ease;
+      }
+  
+      .form-control:focus {
+          box-shadow: 0 0 0 3px rgba(30, 60, 114, 0.2);
+          border-color: #1e3c72;
+          background: white;
+      }
+  
+      .btn-warning {
+          background: linear-gradient(135deg, #ffc107 0%, #ffb300 100%);
+          border: none;
+          color: #212529;
+          border-radius: 8px;
+          transition: all 0.3s ease;
+          box-shadow: 0 4px 8px rgba(255, 193, 7, 0.3);
+      }
+  
+      .btn-warning:hover {
+          background: linear-gradient(135deg, #ffb300 0%, #ff8f00 100%);
+          transform: translateY(-2px);
+          box-shadow: 0 6px 12px rgba(255, 193, 7, 0.4);
+          color: #212529;
+      }
+  
+      .btn-danger {
+          background: linear-gradient(135deg, #dc3545 0%, #c82333 100%);
+          border: none;
+          color: white;
+          border-radius: 8px;
+          transition: all 0.3s ease;
+          box-shadow: 0 4px 8px rgba(220, 53, 69, 0.3);
+      }
+  
+      .btn-danger:hover {
+          background: linear-gradient(135deg, #c82333 0%, #bd2130 100%);
+          transform: translateY(-2px);
+          box-shadow: 0 6px 12px rgba(220, 53, 69, 0.4);
+          color: white;
+      }
+
+      /* FIXED MODAL STYLING */
+      .modal {
+          z-index: 1055 !important; /* Bootstrap default z-index for modals */
+      }
+      
+      .modal-backdrop {
+          z-index: 1050 !important; /* Bootstrap default z-index for backdrop */
+          background-color: rgba(0, 0, 0, 0.5) !important;
+      }
+      
+      .modal-dialog {
+          z-index: 1056 !important;
+          margin: 1.75rem auto;
+      }
+      
+      .modal-content {
+          border-radius: 15px;
+          border: none;
+          box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+          background: white !important;
+          position: relative;
+          overflow: visible;
+      }
+      
+      .modal-header {
+          background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+          color: white;
+          border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+          border-radius: 15px 15px 0 0;
+          padding: 1rem 1.5rem;
+      }
+      
+      .modal-header.bg-danger {
+          background: linear-gradient(135deg, #dc3545 0%, #c82333 100%) !important;
+      }
+      
+      .modal-footer {
+          border-top: 1px solid rgba(0, 0, 0, 0.1);
+          border-radius: 0 0 15px 15px;
+          background: rgba(255, 255, 255, 1);
+          padding: 1rem 1.5rem;
+      }
+      
+      .modal-body {
+          background: white;
+          padding: 1.5rem;
+          color: #333;
+      }
+
+      .btn-close {
+          filter: invert(1);
+          opacity: 1;
+          background: none !important;
+          border: none !important;
+          font-size: 1.5rem;
+          line-height: 1;
+          padding: 0;
+          margin: 0;
+          width: auto;
+          height: auto;
+      }
+      
+      .btn-close:hover {
+          opacity: 0.75;
+      }
+      
+      .modal input,
+      .modal select,
+      .modal textarea {
+          background: white !important;
+          color: #333 !important;
+          border: 2px solid #ddd !important;
+          border-radius: 8px;
+          padding: 0.75rem;
+      }
+      
+      .modal input:focus,
+      .modal select:focus,
+      .modal textarea:focus {
+          border-color: #1e3c72 !important;
+          box-shadow: 0 0 0 0.2rem rgba(30, 60, 114, 0.25) !important;
+          outline: none;
+      }
+      
+      .modal label {
+          color: #333 !important;
+          font-weight: 600;
+          margin-bottom: 0.5rem;
+          display: block;
+      }
+      
+      /* Ensure modal is properly positioned */
+      .modal-dialog-centered {
+          display: flex;
+          align-items: center;
+          min-height: calc(100% - 3.5rem);
+      }
+  
+      .alert-info {
+          background: linear-gradient(135deg, rgba(30, 60, 114, 0.9) 0%, rgba(42, 82, 152, 0.9) 100%);
+          color: white;
+          border: none;
+          border-radius: 10px;
+          backdrop-filter: blur(10px);
+          box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+      }
+  
+      .content-card {
+          background: rgba(255, 255, 255, 0.95);
+          border-radius: 15px;
+          padding: 25px;
+          margin-bottom: 20px;
+          box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+          backdrop-filter: blur(10px);
+          border: 1px solid rgba(255, 255, 255, 0.2);
+      }
+  
+      .stats-card {
+          background: linear-gradient(135deg, rgba(30, 60, 114, 0.9) 0%, rgba(42, 82, 152, 0.9) 100%);
+          color: white;
+          border-radius: 15px;
+          padding: 20px;
+          margin-bottom: 20px;
+          text-align: center;
+          box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+          backdrop-filter: blur(10px);
+      }
+  
+      .stats-number {
+          font-size: 2rem;
+          font-weight: bold;
+          margin-bottom: 5px;
+      }
+  
+      .stats-label {
+          font-size: 0.9rem;
+          opacity: 0.9;
+      }
+    </style>
+</head>
+<body>
+
+    <!-- Animated Background -->
+    <div class="bg-elements">
+        <div class="floating-shape shape-1"></div>
+        <div class="floating-shape shape-2"></div>
+        <div class="floating-shape shape-3"></div>
+    </div>
+
+    <!-- Sidebar - Menambahkan menu Akun yang hilang -->
+
+    <div class="sidebar">
+        <h4>
+            <a href="{% url 'dashboard' %}" class="text-decoration-none text-white">
+              <i class="fa fa-tachometer-alt"></i> Dashboard
+            </a>
+          </h4>
+          
+    
+        <div class="dropdown">
+            <a class="dropdown-toggle" onclick="toggleMenu(this)"> <i class="fa fa-plus-square"></i> Tambah Data </a>
+            <div class="submenu">
+                <a href="{% url 'tambah_barang' %}"><i class="fa fa-box"></i> Tambah Nama Bahan Baku</a>
+                <a href="{% url 'supplier_list' %}"><i class="fa fa-truck"></i> Tambah Nama Suplier</a>
+                <a href="{% url 'tambah_quality' %}"><i class="fa fa-star"></i> Tambah Nama Quality</a>
+                <a href="{% url 'tambah_produksi' %}"><i class="fa fa-industry"></i> Tambah Nama Produksi</a>
+                <a href="{% url 'tambah_pembeli' %}"><i class="fa fa-users"></i> Tambah Nama Pembeli</a>
+            </div>
+        </div>
+    
+        <div class="dropdown">
+            <a class="dropdown-toggle" onclick="toggleMenu(this)"> <i class="fa fa-list"></i> Daftar Data </a>
+            <div class="submenu">
+                <a href="{% url 'daftar_barang' %}"><i class="fa fa-boxes"></i> Daftar Bahan Baku</a>
+                <a href="{% url 'daftar_supplier' %}"><i class="fa fa-truck-moving"></i> Daftar Suplier</a>
+                <a href="{% url 'daftar_quality' %}"><i class="fa fa-certificate"></i> Daftar Quality</a>
+                <a href="{% url 'daftar_produksi' %}"><i class="fa fa-cogs"></i> Daftar Produksi</a>
+                <a href="{% url 'daftar_pembeli' %}"><i class="fa fa-users"></i> Daftar Pembeli</a>
+            </div>
+        </div>
+    
+        <div class="dropdown">
+            <a class="dropdown-toggle" onclick="toggleMenu(this)"> <i class="fa fa-upload"></i> Tambah Transaksi </a>
+            <div class="submenu">
+                <a href="{% url 'tambah_barang_masuk' %}"><i class="fa fa-arrow-down"></i> Bahan Baku Masuk</a>
+                <a href="{% url 'tambah_barang_keluar' %}"><i class="fa fa-arrow-up"></i> Proses Produksi</a>
+                <a href="{% url 'tambah_hasil_produksi' %}"><i class="fa fa-check-square"></i> Hasil Produksi</a>
+            </div>
+        </div>
+    
+        <div class="dropdown">
+            <a class="dropdown-toggle" onclick="toggleMenu(this)"> <i class="fa fa-chart-bar"></i> Bahan Baku </a>
+            <div class="submenu">
+                <a href="{% url 'daftar_barang_masuk' %}"><i class="fa fa-arrow-down"></i> Bahan Baku Masuk</a>
+                <a href="{% url 'daftar_barang_keluar' %}"><i class="fa fa-arrow-up"></i> Proses Produksi Bahan Baku</a>
+                <a href="{% url 'daftar_hasil_produksi' %}"><i class="fa fa-calendar-alt"></i> Hasil Produksi Barang Jadi </a>
+            </div>
+        </div>
+    
+        <div class="dropdown">
+            <a class="dropdown-toggle" onclick="toggleMenu(this)"> <i class="fa fa-calendar"></i> Rekap Bahan Baku </a>
+            <div class="submenu">
+                <a href="{% url 'rekap_barang_masuk' %}"><i class="fa fa-arrow-down"></i> Rekap Bahan Baku Masuk</a>
+                <a href="{% url 'rekap_barang_keluar' %}"><i class="fa fa-arrow-up"></i> Rekap Proses Produksi Bahan Baku</a>
+                <a href="{% url 'rekap_bulanan_hasil' %}"><i class="fa fa-calendar-alt"></i> Rekap Hasil Produksi</a>
+                <a href="{% url 'rekap_bulan_penjualan' %}"><i class="fa fa-calendar-alt"></i> Rekap Penjualan</a>
+            </div>
+        </div>
+    <div class="dropdown">
+        <a class="dropdown-toggle" onclick="toggleMenu(this)">
+            <i class="fa fa-shopping-cart"></i> Penjualan
+        </a>
+        <div class="submenu">
+            <a href="{% url 'tambah_penjualan' %}">
+                <i class="fa fa-plus-circle"></i> Tambah Penjualan
+            </a>
+            <a href="{% url 'daftar_penjualan' %}">
+                <i class="fa fa-list-alt"></i> Daftar Penjualan
+            </a>
+        </div>
+    </div>
+        <div class="dropdown">
+            <a class="dropdown-toggle" onclick="toggleMenu(this)"> <i class="fa fa-warehouse"></i> Stock </a>
+            <div class="submenu">
+                <a href="{% url 'daftar_stok_proses' %}"><i class="fa fa-tasks"></i> Sisa Stock Proses Produksi Bahan Baku</a>
+                <a href="{% url 'daftar_stok' %}"><i class="fa fa-box-open"></i> Sisa Stock Bahan Baku</a>
+                <a href="{%url 'daftar_stok_hasil_produksi'%}"><i class="fa fa-check-square"></i> Sisa Stock Barang Jadi</a>
+            </div>
+        </div>
+        <div class="dropdown">
+            <a class="dropdown-toggle" onclick="toggleMenu(this)">
+              <i class="fa fa-user-circle"></i> Akun
+            </a>
+            <div class="submenu">
+              <a href="{% url 'register_user' %}"><i class="fa fa-user-plus"></i> Buat Akun</a>
+              <a href="{% url 'logout' %}"><i class="fa fa-sign-out-alt"></i> Logout</a>
+            </div>
+          </div>
+    </div>
+    
+<!-- Main Content -->
+<div class="main-content">
+  <div class="container mt-4" data-aos="fade-up">
+    <h2 data-aos="fade-right"> <i class="fa fa-arrow-up me-3"></i> Daftar barang keluar</h2>
+    
+    <div class="content-card" data-aos="fade-up" data-aos-delay="200">
+      <a href="{% url 'tambah_barang_keluar' %}" class="btn btn-success mb-3" data-aos="fade-up" data-aos-duration="600" data-aos-delay="200">
+        <i class="fa fa-plus"></i> Tambah Barang Keluar
+      </a>
+
+      {% if messages %}
+        {% for message in messages %}
+          <div class="alert alert-info" data-aos="fade-up" data-aos-duration="600" data-aos-delay="400">{{ message }}</div>
+        {% endfor %}
+      {% endif %}
+
+      <!-- Filter Form - Diperbaiki seperti daftar_barang_masuk.html -->
+      <div class="row mb-3" data-aos="fade-up" data-aos-duration="800" data-aos-delay="600">
+        <div class="col-md-3">
+          <input type="text" id="filterBarang" class="form-control" placeholder="Filter Nama Barang">
+        </div>
+        <div class="col-md-3">
+          <input type="date" id="filterTanggal" class="form-control">
+        </div>
+        <div class="col-md-3 d-flex gap-2">
+          <button onclick="resetFilter()" class="btn btn-secondary w-100">
+            <i class="fa fa-refresh"></i> Reset Filter
+          </button>
+        </div>
+        <div class="col-md-3">
+          <button onclick="exportTableToExcel()" class="btn btn-outline-success w-100">
+            <i class="fa fa-file-excel"></i> Export Excel
+          </button>
+        </div>
+      </div>
+
+      <!-- Table -->
+      <div data-aos="fade-up" data-aos-duration="1000" data-aos-delay="800">
+        <table id="tabelBarangKeluar" class="table table-bordered table-striped">
+          <thead>
+            <tr>
+              <th>No</th>
+              <th>Tanggal</th>
+              <th>Nama Barang</th>
+              <th>Jumlah PCS</th>
+              <th>Jumlah m³</th>
+              <th>Aksi</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for item in items %}
+            <tr data-aos="fade-up" data-aos-duration="600" data-aos-delay="{{ forloop.counter|add:1000 }}">
+              <td>{{ forloop.counter }}</td>
+              <td>{{ item.tanggal|date:"d-m-Y H:i" }}</td>
+              <td>{{ item.barang.nama_barang }}</td>
+              <td>{{ item.jumlah_pcs }}</td>
+              <td>{{ item.jumlah_m3 }}</td>
+              <td>
+                <button class="btn btn-warning btn-sm me-1" data-bs-toggle="modal" data-bs-target="#editModal{{ item.id }}">
+                  <i class="fa fa-edit"></i> Edit
+                </button>
+                <button class="btn btn-danger btn-sm" data-bs-toggle="modal" data-bs-target="#hapusModal{{ item.id }}">
+                  <i class="fa fa-trash"></i> Hapus
+                </button>
+              </td>
+            </tr>
+            {% empty %}
+            <tr data-aos="fade-up" data-aos-duration="600">
+              <td colspan="6" class="text-center">Belum ada data.</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MODALS - Dipindahkan ke luar main-content dan diperbaiki strukturnya -->
+{% for item in items %}
+<!-- Modal Edit -->
+<div class="modal fade" id="editModal{{ item.id }}" tabindex="-1" aria-labelledby="editModalLabel{{ item.id }}">
+  <div class="modal-dialog modal-lg modal-dialog-centered">
+    <form method="POST" action="{% url 'edit_barang_keluar' item.id %}">
+      {% csrf_token %}
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">
+            <i class="fa fa-edit"></i> Edit Barang Keluar
+          </h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <div class="mb-3">
+            <label class="form-label">Nama Barang</label>
+            <select class="form-select" name="barang">
+              {% for barang in daftar_barang %}
+                <option value="{{ barang.id }}" {% if barang.id == item.barang.id %}selected{% endif %}>{{ barang.nama_barang }}</option>
+              {% endfor %}
+            </select>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Jumlah PCS</label>
+            <input type="number" class="form-control" name="jumlah_pcs" value="{{ item.jumlah_pcs }}" required>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Jumlah m³</label>
+            <input type="text" class="form-control" name="jumlah_m3" value="{{ item.jumlah_m3 }}" required>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Tanggal & Jam Keluar</label>
+            <input type="datetime-local" class="form-control" name="tanggal" value="{{ item.tanggal|date:'Y-m-d\\TH:i' }}" required>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+            <i class="fa fa-times"></i> Batal
+          </button>
+          <button type="submit" class="btn btn-primary">
+            <i class="fa fa-save"></i> Simpan
+          </button>
+        </div>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Modal Hapus -->
+<div class="modal fade" id="hapusModal{{ item.id }}" tabindex="-1" aria-labelledby="hapusModalLabel{{ item.id }}">
+  <div class="modal-dialog modal-dialog-centered">
+    <form method="POST" action="{% url 'hapus_barang_keluar' item.id %}">
+      {% csrf_token %}
+      <div class="modal-content">
+        <div class="modal-header bg-danger">
+          <h5 class="modal-title">
+            <i class="fa fa-exclamation-triangle"></i> Konfirmasi Hapus
+          </h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body text-center">
+          <div class="mb-3">
+            <i class="fa fa-trash-alt text-danger" style="font-size: 3rem;"></i>
+          </div>
+          <p class="fs-5 mb-2">Apakah Anda yakin ingin menghapus data ini?</p>
+          <p class="text-muted">Barang: <strong>{{ item.barang.nama_barang }}</strong> sejumlah {{ item.jumlah_pcs }} pcs</p>
+          <p class="text-muted">Tindakan ini tidak dapat dibatalkan.</p>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+            <i class="fa fa-times"></i> Batal
+          </button>
+          <button type="submit" class="btn btn-danger">
+            <i class="fa fa-trash"></i> Hapus
+          </button>
+        </div>
+      </div>
+    </form>
+  </div>
+</div>
+{% endfor %}
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+
+    <script>
+    document.addEventListener("DOMContentLoaded", function () {
+        // Initialize AOS
+        AOS.init({
+            duration: 800,
+            easing: "ease-in-out",
+            once: true,
+            offset: 100
+        });
+
+        // Initialize filter event listeners
+        document.getElementById("filterBarang").addEventListener("input", filterTable);
+        document.getElementById("filterTanggal").addEventListener("change", filterTable);
+    });
+
+    // Sidebar dropdown functionality
+    function toggleMenu(element) {
+        const parent = element.parentElement;
+        parent.classList.toggle('open');
+
+        // Close other open dropdowns
+        document.querySelectorAll('.dropdown').forEach(drop => {
+            if (drop !== parent) {
+                drop.classList.remove('open');
+            }
+        });
+    }
+
+    // Filter functionality
+    function filterTable() {
+        const barangInput = document.getElementById("filterBarang").value.toLowerCase();
+        const tanggalInput = document.getElementById("filterTanggal").value;
+
+        const rows = document.querySelectorAll("#tabelBarangKeluar tbody tr");
+
+        rows.forEach(row => {
+            // Skip empty row
+            if (row.cells.length < 6) return;
+            
+            const tanggal = row.cells[1].textContent.trim();
+            const barang = row.cells[2].textContent.toLowerCase();
+
+            const cocokBarang = barang.includes(barangInput);
+            const cocokTanggal = !tanggalInput || tanggal.includes(tanggalInput);
+
+            if (cocokBarang && cocokTanggal) {
+                row.style.display = "";
+            } else {
+                row.style.display = "none";
+            }
+        });
+    }
+
+    function resetFilter() {
+        document.getElementById("filterBarang").value = "";
+        document.getElementById("filterTanggal").value = "";
+        filterTable();
+    }
+
+    function exportTableToExcel() {
+        // Ambil tabel asli
+        var originalTable = document.getElementById("tabelBarangKeluar");
+
+        // Clone tabel agar tidak mengubah tampilan asli
+        var clonedTable = originalTable.cloneNode(true);
+
+        // Hapus kolom terakhir (Aksi) dari <thead>
+        var ths = clonedTable.querySelectorAll("thead tr th");
+        if (ths.length > 0) {
+            ths[ths.length - 1].remove(); // hapus kolom "Aksi"
+        }
+
+        // Hapus kolom terakhir dari setiap baris <tbody>
+        var rows = clonedTable.querySelectorAll("tbody tr");
+        rows.forEach(function(row) {
+            if (row.lastElementChild) {
+                row.lastElementChild.remove();
+            }
+        });
+
+        // Convert ke workbook
+        var wb = XLSX.utils.table_to_book(clonedTable, {sheet: "Barang Keluar"});
+        XLSX.writeFile(wb, "barang_keluar.xlsx");
+
+        // Show success message
+        showAlert('File Excel berhasil diunduh!', 'success');
+    }
+
+    // Show alert message
+    function showAlert(message, type) {
+        const alertDiv = document.createElement('div');
+        alertDiv.className = `alert alert-${type === 'success' ? 'success' : 'danger'} alert-dismissible fade show`;
+        alertDiv.innerHTML = `
+            <i class="fa fa-${type === 'success' ? 'check-circle' : 'exclamation-triangle'}"></i> ${message}
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        `;
+
+        const container = document.querySelector('.main-content .container');
+        container.insertBefore(alertDiv, container.firstChild);
+
+        // Auto dismiss after 3 seconds
+        setTimeout(() => {
+            if (alertDiv && alertDiv.parentNode) {
+                alertDiv.remove();
+            }
+        }, 3000);
+    }
+
+    // Handle modal show events - FIXED
+    document.addEventListener('show.bs.modal', function (event) {
+        // Reset any previous loading states
+        const modal = event.target;
+        const submitBtns = modal.querySelectorAll('button[type="submit"]');
+        submitBtns.forEach(btn => {
+            btn.disabled = false;
+            // Reset button text if it was in loading state
+            const editIcon = btn.querySelector('.fa-edit, .fa-save');
+            const trashIcon = btn.querySelector('.fa-trash');
+            if (editIcon) {
+                btn.innerHTML = '<i class="fa fa-save"></i> Simpan';
+            } else if (trashIcon) {
+                btn.innerHTML = '<i class="fa fa-trash"></i> Hapus';
+            }
+        });
+
+        // Focus first input when modal opens
+        setTimeout(() => {
+            const firstInput = modal.querySelector('input, select, textarea');
+            if (firstInput) {
+                firstInput.focus();
+            }
+        }, 150);
+    });
+
+    // Handle modal hide events - FIXED
+    document.addEventListener('hide.bs.modal', function (event) {
+        const modal = event.target;
+        // Reset any loading states when modal closes
+        const submitBtns = modal.querySelectorAll('button[type="submit"]');
+        submitBtns.forEach(btn => {
+            btn.disabled = false;
+            const editIcon = btn.querySelector('.fa-edit, .fa-save, .fa-spinner');
+            const trashIcon = btn.querySelector('.fa-trash, .fa-spinner');
+            if (editIcon && btn.classList.contains('btn-primary')) {
+                btn.innerHTML = '<i class="fa fa-save"></i> Simpan';
+            } else if (trashIcon && btn.classList.contains('btn-danger')) {
+                btn.innerHTML = '<i class="fa fa-trash"></i> Hapus';
+            }
+        });
+    });
+
+    // Handle form submissions with proper loading state - FIXED
+    document.addEventListener('submit', function(e) {
+        // Check if it's a modal form
+        const form = e.target;
+        const modal = form.closest('.modal');
+        
+        if (modal) {
+            const submitBtn = form.querySelector('button[type="submit"]');
+            if (submitBtn && !submitBtn.disabled) {
+                // Show loading state
+                const isEditModal = submitBtn.classList.contains('btn-primary');
+                const isDeleteModal = submitBtn.classList.contains('btn-danger');
+                
+                if (isEditModal) {
+                    submitBtn.innerHTML = '<i class="fa fa-spinner fa-spin"></i> Menyimpan...';
+                } else if (isDeleteModal) {
+                    submitBtn.innerHTML = '<i class="fa fa-spinner fa-spin"></i> Menghapus...';
+                }
+                
+                submitBtn.disabled = true;
+                
+                // Re-enable after timeout (for error cases)
+                setTimeout(() => {
+                    if (submitBtn.disabled) {
+                        submitBtn.disabled = false;
+                        if (isEditModal) {
+                            submitBtn.innerHTML = '<i class="fa fa-save"></i> Simpan';
+                        } else if (isDeleteModal) {
+                            submitBtn.innerHTML = '<i class="fa fa-trash"></i> Hapus';
+                        }
+                    }
+                }, 5000);
+            }
+        }
+    });
+
+    // Handle escape key to close modals
+    document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape') {
+            const openModal = document.querySelector('.modal.show');
+            if (openModal) {
+                const modalInstance = bootstrap.Modal.getInstance(openModal);
+                if (modalInstance) {
+                    modalInstance.hide();
+                }
+            }
+        }
+    });
+
+    // Prevent double-click on buttons - IMPROVED
+    let clickTimeout = {};
+    document.addEventListener('click', function(e) {
+        const btn = e.target.closest('button[type="submit"]');
+        if (btn) {
+            const btnId = btn.getAttribute('data-target') || btn.form?.action || 'default';
+            
+            if (btn.disabled) {
+                e.preventDefault();
+                e.stopPropagation();
+                return false;
+            }
+            
+            // Prevent rapid clicks
+            if (clickTimeout[btnId]) {
+                e.preventDefault();
+                e.stopPropagation();
+                return false;
+            }
+            
+            clickTimeout[btnId] = setTimeout(() => {
+                delete clickTimeout[btnId];
+            }, 1000);
+        }
+    });
+
+    // Clean up modal artifacts - IMPROVED
+    function cleanupModalArtifacts() {
+        // Remove any lingering backdrops
+        const backdrops = document.querySelectorAll('.modal-backdrop');
+        backdrops.forEach(backdrop => {
+            if (backdrop.parentNode) {
+                backdrop.parentNode.removeChild(backdrop);
+            }
+        });
+        
+        // Reset body classes
+        document.body.classList.remove('modal-open');
+        document.body.style.overflow = '';
+        document.body.style.paddingRight = '';
+        
+        // Clear any timeouts
+        Object.keys(clickTimeout).forEach(key => {
+            clearTimeout(clickTimeout[key]);
+            delete clickTimeout[key];
+        });
+    }
+
+    // Handle page visibility change to cleanup
+    document.addEventListener('visibilitychange', function() {
+        if (document.hidden) {
+            cleanupModalArtifacts();
+        }
+    });
+
+    // Cleanup on page unload
+    window.addEventListener('beforeunload', function() {
+        cleanupModalArtifacts();
+    });
+
+    
+    // Sidebar dropdown functionality dengan persistent state
+    function toggleMenu(element) {
+        const parent = element.parentElement;
+        parent.classList.toggle('open');
+
+        // Close other open dropdowns
+        document.querySelectorAll('.dropdown').forEach(drop => {
+            if (drop !== parent) {
+                drop.classList.remove('open');
+            }
+        });
+
+        // Save dropdown state to localStorage
+        saveDropdownState();
+    }
+
+    // Function to save dropdown state to localStorage
+    function saveDropdownState() {
+        const dropdowns = document.querySelectorAll('.dropdown');
+        const openDropdowns = [];
+        
+        dropdowns.forEach((dropdown, index) => {
+            if (dropdown.classList.contains('open')) {
+                openDropdowns.push(index);
+            }
+        });
+        
+        localStorage.setItem('sidebarDropdownState', JSON.stringify(openDropdowns));
+    }
+
+    // Function to restore dropdown state from localStorage
+    function restoreDropdownState() {
+        const savedState = localStorage.getItem('sidebarDropdownState');
+        if (savedState) {
+            const openDropdowns = JSON.parse(savedState);
+            const dropdowns = document.querySelectorAll('.dropdown');
+            
+            openDropdowns.forEach(index => {
+                if (dropdowns[index]) {
+                    dropdowns[index].classList.add('open');
+                }
+            });
+        }
+    }
+
+    // Restore dropdown state when page loads
+    document.addEventListener('DOMContentLoaded', function() {
+        restoreDropdownState();
+    });
+    </script>
+    </script>
+    </body>
+  </html>

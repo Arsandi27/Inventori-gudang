@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Tambah Hasil Produksi</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <style>
+      body {
+          margin: 0;
+          font-family: 'Segoe UI', sans-serif;
+          background: white;
+          position: relative;
+          overflow-x: hidden;
+      }
+  
+      /* Animated Background Elements */
+      .bg-elements {
+          position: fixed;
+          top: 0;
+          left: 0;
+          width: 100%;
+          height: 100%;
+          overflow: hidden;
+          z-index: 0;
+          pointer-events: none;
+      }
+  
+      .floating-shape {
+          position: absolute;
+          background: rgba(30, 60, 114, 0.05);
+          border-radius: 50%;
+          animation: float 8s ease-in-out infinite;
+      }
+  
+      .shape-1 {
+          width: 60px;
+          height: 60px;
+          top: 15%;
+          right: 10%;
+          animation-delay: 0s;
+      }
+  
+      .shape-2 {
+          width: 80px;
+          height: 80px;
+          bottom: 20%;
+          right: 20%;
+          animation-delay: 2s;
+      }
+  
+      .shape-3 {
+          width: 40px;
+          height: 40px;
+          top: 60%;
+          right: 5%;
+          animation-delay: 4s;
+      }
+  
+      @keyframes float {
+          0%, 100% { transform: translateY(0px) rotate(0deg); opacity: 0.5; }
+          50% { transform: translateY(-15px) rotate(180deg); opacity: 0.8; }
+      }
+  
+      .sidebar {
+          position: fixed;
+          top: 0;
+          left: 0;
+          height: 100vh;
+          width: 260px;
+          background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+          color: #fff;
+          padding-top: 20px;
+          overflow-y: auto;
+          box-shadow: 2px 0 20px rgba(0, 0, 0, 0.2);
+          border-top-right-radius: 12px;
+          border-bottom-right-radius: 12px;
+          z-index: 1000;
+      }
+  
+      .sidebar h4 {
+          text-align: center;
+          padding-bottom: 20px;
+          border-bottom: 1px solid rgba(255,255,255,0.2);
+          margin-bottom: 20px;
+          font-weight: 600;
+          text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+      }
+  
+      .sidebar a {
+          color: #e3f2fd;
+          text-decoration: none;
+          display: block;
+          padding: 12px 20px;
+          transition: 0.3s;
+          border-radius: 8px;
+          margin: 4px 10px;
+          position: relative;
+          overflow: hidden;
+      }
+  
+      .sidebar a:hover {
+          background: rgba(255, 255, 255, 0.15);
+          color: #ffffff;
+          transform: translateX(5px);
+          box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+      }
+  
+      .sidebar a::before {
+          content: '';
+          position: absolute;
+          top: 0;
+          left: -100%;
+          width: 100%;
+          height: 100%;
+          background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+          transition: left 0.5s;
+      }
+  
+      .sidebar a:hover::before {
+          left: 100%;
+      }
+  
+      .dropdown-toggle {
+          cursor: pointer;
+          position: relative;
+      }
+  
+      .dropdown-toggle::after {
+          content: "\f107";
+          font-family: "Font Awesome 6 Free";
+          font-weight: 900;
+          position: absolute;
+          right: 20px;
+          top: 50%;
+          transform: translateY(-50%);
+          transition: transform 0.3s ease;
+      }
+  
+      .dropdown.open > .dropdown-toggle::after {
+          transform: translateY(-50%) rotate(180deg);
+      }
+  
+      .submenu {
+          max-height: 0;
+          overflow: hidden;
+          transition: max-height 0.3s ease;
+          background: rgba(255, 255, 255, 0.1);
+          border-radius: 8px;
+          margin: 0 10px 10px;
+          backdrop-filter: blur(10px);
+      }
+  
+      .dropdown.open .submenu {
+          max-height: 500px;
+      }
+  
+      .submenu a {
+          padding-left: 40px;
+          color: #e3f2fd;
+          font-size: 0.9rem;
+      }
+  
+      .main-content {
+          margin-left: 260px;
+          padding: 30px;
+          position: relative;
+          z-index: 1;
+          min-height: 100vh;
+      }
+  
+      @media (max-width: 768px) {
+          .sidebar {
+              position: relative;
+              width: 100%;
+              height: auto;
+              border-radius: 0;
+          }
+          .main-content {
+              margin-left: 0;
+          }
+      }
+  
+      h2, h3, h4 {
+          color: #1e3c72;
+          font-weight: 600;
+          text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+          margin-bottom: 30px;
+          position: relative;
+      }
+  
+      h2::after, h3::after, h4::after {
+          content: '';
+          position: absolute;
+          bottom: -10px;
+          left: 0;
+          width: 60px;
+          height: 3px;
+          background: linear-gradient(90deg, #1e3c72, transparent);
+          border-radius: 2px;
+      }
+  
+      .btn-primary,
+      .btn-success,
+      .btn-outline-success {
+          background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%) !important;
+          border: none !important;
+          color: white !important;
+          border-radius: 10px;
+          transition: all 0.3s ease;
+          box-shadow: 0 4px 8px rgba(30, 60, 114, 0.3);
+      }
+  
+      .btn-outline-success:hover {
+          background: linear-gradient(135deg, #152a5a 0%, #1e3c72 100%) !important;
+          transform: translateY(-2px);
+          box-shadow: 0 6px 12px rgba(30, 60, 114, 0.4);
+      }
+  
+      .btn-secondary {
+          background: linear-gradient(135deg, #6c757d 0%, #5a6268 100%) !important;
+          border: none !important;
+          color: white !important;
+          border-radius: 10px;
+          transition: all 0.3s ease;
+          box-shadow: 0 4px 8px rgba(108, 117, 125, 0.3);
+      }
+  
+      .btn-secondary:hover {
+          background: linear-gradient(135deg, #5a6268 0%, #495057 100%) !important;
+          transform: translateY(-2px);
+          box-shadow: 0 6px 12px rgba(108, 117, 125, 0.4);
+          color: white !important;
+      }
+  
+      .btn-danger {
+          background: linear-gradient(135deg, #dc3545 0%, #c82333 100%);
+          border: none;
+          color: white;
+          border-radius: 8px;
+          transition: all 0.3s ease;
+          box-shadow: 0 4px 8px rgba(220, 53, 69, 0.3);
+      }
+  
+      .btn-danger:hover {
+          background: linear-gradient(135deg, #c82333 0%, #bd2130 100%);
+          transform: translateY(-2px);
+          box-shadow: 0 6px 12px rgba(220, 53, 69, 0.4);
+          color: white;
+      }
+  
+      .form-control {
+          border: 2px solid rgba(30, 60, 114, 0.3);
+          border-radius: 10px;
+          background: rgba(255, 255, 255, 0.9);
+          transition: all 0.3s ease;
+          padding: 12px 15px;
+      }
+  
+      .form-control:focus {
+          box-shadow: 0 0 0 3px rgba(30, 60, 114, 0.2);
+          border-color: #1e3c72;
+          background: white;
+      }
+  
+      .form-select {
+          border: 2px solid rgba(30, 60, 114, 0.3);
+          border-radius: 10px;
+          background: rgba(255, 255, 255, 0.9);
+          transition: all 0.3s ease;
+          padding: 12px 15px;
+      }
+  
+      .form-select:focus {
+          box-shadow: 0 0 0 3px rgba(30, 60, 114, 0.2);
+          border-color: #1e3c72;
+          background: white;
+      }
+  
+      .form-label {
+          color: #1e3c72;
+          font-weight: 600;
+          margin-bottom: 8px;
+      }
+  
+      /* Enhanced Card Styling */
+      .content-card {
+          background: rgba(255, 255, 255, 0.95);
+          border-radius: 15px;
+          padding: 30px;
+          margin-bottom: 20px;
+          box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+          backdrop-filter: blur(10px);
+          border: 1px solid rgba(255, 255, 255, 0.2);
+      }
+  
+      .form-group {
+          margin-bottom: 20px;
+      }
+  
+      .alert-info {
+          background: linear-gradient(135deg, rgba(30, 60, 114, 0.9) 0%, rgba(42, 82, 152, 0.9) 100%);
+          color: white;
+          border: none;
+          border-radius: 10px;
+          backdrop-filter: blur(10px);
+          box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+      }
+  
+      .alert-danger {
+          background: linear-gradient(135deg, rgba(220, 53, 69, 0.9) 0%, rgba(200, 35, 51, 0.9) 100%);
+          color: white;
+          border: none;
+          border-radius: 10px;
+          backdrop-filter: blur(10px);
+          box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+      }
+  
+      .errorlist {
+          list-style: none;
+          padding: 0;
+          margin: 5px 0 0 0;
+          color: #dc3545;
+          font-size: 0.875rem;
+      }
+  
+      .errorlist li {
+          background: linear-gradient(135deg, rgba(220, 53, 69, 0.1) 0%, rgba(200, 35, 51, 0.1) 100%);
+          padding: 8px 12px;
+          border-radius: 6px;
+          margin-bottom: 5px;
+          border-left: 3px solid #dc3545;
+      }
+  
+      .table {
+          background: rgba(255, 255, 255, 0.95);
+          border: none;
+          border-radius: 15px;
+          overflow: hidden;
+          box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+          backdrop-filter: blur(10px);
+      }
+  
+      .table thead {
+          background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+          color: white;
+      }
+  
+      .table thead th {
+          border: none;
+          padding: 15px;
+          font-weight: 600;
+          text-shadow: 0 1px 2px rgba(0,0,0,0.3);
+      }
+  
+      .table tbody tr:hover {
+          background: rgba(30, 60, 114, 0.1);
+          transform: translateY(-2px);
+          transition: all 0.3s ease;
+          box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+      }
+  
+      .table tbody td {
+          border: none;
+          border-bottom: 1px solid rgba(0,0,0,0.1);
+          padding: 12px 15px;
+          vertical-align: middle;
+      }
+  
+      .table tbody tr:last-child td {
+          border-bottom: none;
+      }
+  
+      /* CRITICAL MODAL FIXES */
+      .modal {
+          z-index: 2000 !important;
+      }
+      
+      .modal-backdrop {
+          z-index: 1999 !important;
+      }
+      
+      .modal-content {
+          border-radius: 15px;
+          border: none;
+          box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+          background: white !important;
+          position: relative;
+          z-index: 2001;
+      }
+      
+      .modal-header {
+          background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+          color: white;
+          border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+          border-radius: 15px 15px 0 0;
+      }
+      
+      .modal-footer {
+          border-top: 1px solid rgba(0, 0, 0, 0.1);
+          border-radius: 0 0 15px 15px;
+          background: rgba(255, 255, 255, 1);
+      }
+      
+      .modal-body {
+          background: white;
+      }
+
+      .btn-close {
+          filter: invert(1);
+      }
+    </style>
+</head>
+<body>
+
+    <!-- Animated Background -->
+    <div class="bg-elements">
+        <div class="floating-shape shape-1"></div>
+        <div class="floating-shape shape-2"></div>
+        <div class="floating-shape shape-3"></div>
+    </div>
+
+    <!-- Sidebar -->
+
+    <div class="sidebar">
+        <h4>
+            <a href="{% url 'dashboard' %}" class="text-decoration-none text-white">
+              <i class="fa fa-tachometer-alt"></i> Dashboard
+            </a>
+          </h4>
+          
+    
+        <div class="dropdown">
+            <a class="dropdown-toggle" onclick="toggleMenu(this)"> <i class="fa fa-plus-square"></i> Tambah Data </a>
+            <div class="submenu">
+                <a href="{% url 'tambah_barang' %}"><i class="fa fa-box"></i> Tambah Nama Bahan Baku</a>
+                <a href="{% url 'supplier_list' %}"><i class="fa fa-truck"></i> Tambah Nama Suplier</a>
+                <a href="{% url 'tambah_quality' %}"><i class="fa fa-star"></i> Tambah Nama Quality</a>
+                <a href="{% url 'tambah_produksi' %}"><i class="fa fa-industry"></i> Tambah Nama Produksi</a>
+                <a href="{% url 'tambah_pembeli' %}"><i class="fa fa-users"></i> Tambah Nama Pembeli</a>
+            </div>
+        </div>
+    
+        <div class="dropdown">
+            <a class="dropdown-toggle" onclick="toggleMenu(this)"> <i class="fa fa-list"></i> Daftar Data </a>
+            <div class="submenu">
+                <a href="{% url 'daftar_barang' %}"><i class="fa fa-boxes"></i> Daftar Bahan Baku</a>
+                <a href="{% url 'daftar_supplier' %}"><i class="fa fa-truck-moving"></i> Daftar Suplier</a>
+                <a href="{% url 'daftar_quality' %}"><i class="fa fa-certificate"></i> Daftar Quality</a>
+                <a href="{% url 'daftar_produksi' %}"><i class="fa fa-cogs"></i> Daftar Produksi</a>
+                <a href="{% url 'daftar_pembeli' %}"><i class="fa fa-users"></i> Daftar Pembeli</a>
+            </div>
+        </div>
+    
+        <div class="dropdown">
+            <a class="dropdown-toggle" onclick="toggleMenu(this)"> <i class="fa fa-upload"></i> Tambah Transaksi </a>
+            <div class="submenu">
+                <a href="{% url 'tambah_barang_masuk' %}"><i class="fa fa-arrow-down"></i> Bahan Baku Masuk</a>
+                <a href="{% url 'tambah_barang_keluar' %}"><i class="fa fa-arrow-up"></i> Proses Produksi</a>
+                <a href="{% url 'tambah_hasil_produksi' %}"><i class="fa fa-check-square"></i> Hasil Produksi</a>
+            </div>
+        </div>
+    
+        <div class="dropdown">
+            <a class="dropdown-toggle" onclick="toggleMenu(this)"> <i class="fa fa-chart-bar"></i> Bahan Baku </a>
+            <div class="submenu">
+                <a href="{% url 'daftar_barang_masuk' %}"><i class="fa fa-arrow-down"></i> Bahan Baku Masuk</a>
+                <a href="{% url 'daftar_barang_keluar' %}"><i class="fa fa-arrow-up"></i> Proses Produksi Bahan Baku</a>
+                <a href="{% url 'daftar_hasil_produksi' %}"><i class="fa fa-calendar-alt"></i> Hasil Produksi Barang Jadi </a>
+            </div>
+        </div>
+    
+        <div class="dropdown">
+            <a class="dropdown-toggle" onclick="toggleMenu(this)"> <i class="fa fa-calendar"></i> Rekap Bahan Baku </a>
+            <div class="submenu">
+                <a href="{% url 'rekap_barang_masuk' %}"><i class="fa fa-arrow-down"></i> Rekap Bahan Baku Masuk</a>
+                <a href="{% url 'rekap_barang_keluar' %}"><i class="fa fa-arrow-up"></i> Rekap Proses Produksi Bahan Baku</a>
+                <a href="{% url 'rekap_bulanan_hasil' %}"><i class="fa fa-calendar-alt"></i> Rekap Hasil Produksi</a>
+                <a href="{% url 'rekap_bulan_penjualan' %}"><i class="fa fa-calendar-alt"></i> Rekap Penjualan</a>
+            </div>
+        </div>
+    <div class="dropdown">
+        <a class="dropdown-toggle" onclick="toggleMenu(this)">
+            <i class="fa fa-shopping-cart"></i> Penjualan
+        </a>
+        <div class="submenu">
+            <a href="{% url 'tambah_penjualan' %}">
+                <i class="fa fa-plus-circle"></i> Tambah Penjualan
+            </a>
+            <a href="{% url 'daftar_penjualan' %}">
+                <i class="fa fa-list-alt"></i> Daftar Penjualan
+            </a>
+        </div>
+    </div>
+        <div class="dropdown">
+            <a class="dropdown-toggle" onclick="toggleMenu(this)"> <i class="fa fa-warehouse"></i> Stock </a>
+            <div class="submenu">
+                <a href="{% url 'daftar_stok_proses' %}"><i class="fa fa-tasks"></i> Sisa Stock Proses Produksi Bahan Baku</a>
+                <a href="{% url 'daftar_stok' %}"><i class="fa fa-box-open"></i> Sisa Stock Bahan Baku</a>
+                <a href="{%url 'daftar_stok_hasil_produksi'%}"><i class="fa fa-check-square"></i> Sisa Stock Barang Jadi</a>
+            </div>
+        </div>
+        <div class="dropdown">
+            <a class="dropdown-toggle" onclick="toggleMenu(this)">
+              <i class="fa fa-user-circle"></i> Akun
+            </a>
+            <div class="submenu">
+              <a href="{% url 'register_user' %}"><i class="fa fa-user-plus"></i> Buat Akun</a>
+              <a href="{% url 'logout' %}"><i class="fa fa-sign-out-alt"></i> Logout</a>
+            </div>
+          </div>
+    </div>
+    
+
+<!-- Main Content -->
+<div class="main-content">
+  <div class="container mt-4" data-aos="fade-up">
+    <h3 data-aos="fade-right"> 
+      <i class="fa fa-check-square me-3"></i> 
+      Form Penjualan
+    </h3>
+    
+    <div class="content-card" data-aos="fade-up" data-aos-delay="200">
+        <form method="post">
+            {% csrf_token %}
+          
+            <!-- Form Penjualan -->
+            <div class="mb-3" data-aos="fade-up" data-aos-delay="100">
+              <label for="id_tanggal" class="form-label">
+                <i class="fa fa-calendar-alt me-2"></i> Tanggal
+              </label>
+              {{ form.tanggal }}
+            </div>
+            <div class="mb-3" data-aos="fade-up" data-aos-delay="150">
+              <label for="id_pembeli" class="form-label">
+                <i class="fa fa-user-tag me-2"></i> Pembeli
+              </label>
+              {{ form.pembeli }}
+            </div>
+            <div class="mb-3" data-aos="fade-up" data-aos-delay="200">
+              <label for="id_tebal" class="form-label">
+                <i class="fa fa-ruler-vertical me-2"></i> Tebal
+              </label>
+              {{ form.tebal }}
+            </div>
+            <div class="mb-3" data-aos="fade-up" data-aos-delay="250">
+              <label for="id_lebar" class="form-label">
+                <i class="fa fa-ruler-horizontal me-2"></i> Lebar
+              </label>
+              {{ form.lebar }}
+            </div>
+            <div class="mb-3" data-aos="fade-up" data-aos-delay="300">
+              <label for="id_panjang" class="form-label">
+                <i class="fa fa-ruler me-2"></i> Panjang
+              </label>
+              {{ form.panjang }}
+            </div>
+            {{ formset.management_form }}
+            {% for form_detail in formset %}
+              <div class="mb-3" data-aos="fade-up" data-aos-delay="450">
+                <label for="{{ form_detail.prefix }}-hasil_produksi" class="form-label">
+                  <i class="fa fa-industry me-2"></i> Hasil Produksi
+                </label>
+                {{ form_detail.hasil_produksi }}
+              </div>
+              <div class="mb-3" data-aos="fade-up" data-aos-delay="500">
+                <label for="{{ form_detail.prefix }}-jumlah_pcs" class="form-label">
+                  <i class="fa fa-cubes me-2"></i> Jumlah PCS
+                </label>
+                {{ form_detail.jumlah_pcs }}
+              </div>
+              <div class="mb-3" data-aos="fade-up" data-aos-delay="550">
+                <label for="{{ form_detail.prefix }}-jumlah_m3" class="form-label">
+                  <i class="fa fa-cube me-2"></i> Jumlah M3
+                </label>
+                {{ form_detail.jumlah_m3 }}
+              </div>
+            {% endfor %}
+          
+            <button type="submit" class="btn btn-primary mt-3" data-aos="zoom-in" data-aos-delay="700">
+              <i class="fa fa-save me-2"></i> Simpan
+            </button>
+          </form>          
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+    <script>
+    document.addEventListener("DOMContentLoaded", function () {
+        // Initialize AOS
+        AOS.init({
+            duration: 800,
+            easing: "ease-in-out",
+            once: true,
+            offset: 100
+        });
+    });
+
+    // Sidebar dropdown functionality
+    function toggleMenu(element) {
+        const parent = element.parentElement;
+        parent.classList.toggle('open');
+
+        // Close other open dropdowns
+        document.querySelectorAll('.dropdown').forEach(drop => {
+            if (drop !== parent) {
+                drop.classList.remove('open');
+            }
+        });
+    }
+    document.addEventListener("DOMContentLoaded", function () {
+  console.log("Script jalan!");
+
+  const prefix = "details";  // ✅ ini disesuaikan sama ID HTML kamu
+
+  const tebalInput = document.getElementById("id_tebal");
+  const lebarInput = document.getElementById("id_lebar");
+  const panjangInput = document.getElementById("id_panjang");
+
+  function hitungM3SemuaBaris() {
+    const tebal = parseFloat(tebalInput?.value || 0);
+    const lebar = parseFloat(lebarInput?.value || 0);
+    const panjang = parseFloat(panjangInput?.value || 0);
+
+    const pcsInputs = document.querySelectorAll(`input[id^="id_${prefix}-"][id$="-jumlah_pcs"]`);
+    pcsInputs.forEach((pcsInput, i) => {
+      const pcs = parseFloat(pcsInput.value || 0);
+      const m3Input = document.getElementById(`id_${prefix}-${i}-jumlah_m3`);
+      const hasil = (tebal * lebar * panjang * pcs) / 1000000000;
+      if (!isNaN(hasil) && m3Input) {
+        m3Input.value = hasil.toFixed(4);
+      }
+    });
+  }
+
+  // Listener ke input utama
+  [tebalInput, lebarInput, panjangInput].forEach(input => {
+    if (input) input.addEventListener("input", hitungM3SemuaBaris);
+  });
+
+  // Listener ke semua jumlah_pcs
+  const pcsInputs = document.querySelectorAll(`input[id^="id_${prefix}-"][id$="-jumlah_pcs"]`);
+  pcsInputs.forEach(input => {
+    input.addEventListener("input", hitungM3SemuaBaris);
+  });
+});
+    
+    // Sidebar dropdown functionality dengan persistent state
+    function toggleMenu(element) {
+        const parent = element.parentElement;
+        parent.classList.toggle('open');
+
+        // Close other open dropdowns
+        document.querySelectorAll('.dropdown').forEach(drop => {
+            if (drop !== parent) {
+                drop.classList.remove('open');
+            }
+        });
+
+        // Save dropdown state to localStorage
+        saveDropdownState();
+    }
+
+    // Function to save dropdown state to localStorage
+    function saveDropdownState() {
+        const dropdowns = document.querySelectorAll('.dropdown');
+        const openDropdowns = [];
+        
+        dropdowns.forEach((dropdown, index) => {
+            if (dropdown.classList.contains('open')) {
+                openDropdowns.push(index);
+            }
+        });
+        
+        localStorage.setItem('sidebarDropdownState', JSON.stringify(openDropdowns));
+    }
+
+    // Function to restore dropdown state from localStorage
+    function restoreDropdownState() {
+        const savedState = localStorage.getItem('sidebarDropdownState');
+        if (savedState) {
+            const openDropdowns = JSON.parse(savedState);
+            const dropdowns = document.querySelectorAll('.dropdown');
+            
+            openDropdowns.forEach(index => {
+                if (dropdowns[index]) {
+                    dropdowns[index].classList.add('open');
+                }
+            });
+        }
+    }
+
+    // Restore dropdown state when page loads
+    document.addEventListener('DOMContentLoaded', function() {
+        restoreDropdownState();
+    });
+    </script>
+</body>
+</html>

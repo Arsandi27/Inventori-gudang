@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Daftar Supplier</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+      <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+  <!-- AOS CSS -->
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <style>
+      body {
+          margin: 0;
+          font-family: 'Segoe UI', sans-serif;
+          background: white;
+          position: relative;
+          overflow-x: hidden;
+      }
+  
+      /* Animated Background Elements */
+      .bg-elements {
+          position: fixed;
+          top: 0;
+          left: 0;
+          width: 100%;
+          height: 100%;
+          overflow: hidden;
+          z-index: 0;
+          pointer-events: none;
+      }
+  
+      .floating-shape {
+          position: absolute;
+          background: rgba(30, 60, 114, 0.05);
+          border-radius: 50%;
+          animation: float 8s ease-in-out infinite;
+      }
+  
+      .shape-1 {
+          width: 60px;
+          height: 60px;
+          top: 15%;
+          right: 10%;
+          animation-delay: 0s;
+      }
+  
+      .shape-2 {
+          width: 80px;
+          height: 80px;
+          bottom: 20%;
+          right: 20%;
+          animation-delay: 2s;
+      }
+  
+      .shape-3 {
+          width: 40px;
+          height: 40px;
+          top: 60%;
+          right: 5%;
+          animation-delay: 4s;
+      }
+  
+      @keyframes float {
+          0%, 100% { transform: translateY(0px) rotate(0deg); opacity: 0.5; }
+          50% { transform: translateY(-15px) rotate(180deg); opacity: 0.8; }
+      }
+  
+      .sidebar {
+          position: fixed;
+          top: 0;
+          left: 0;
+          height: 100vh;
+          width: 260px;
+          background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+          color: #fff;
+          padding-top: 20px;
+          overflow-y: auto;
+          box-shadow: 2px 0 20px rgba(0, 0, 0, 0.2);
+          border-top-right-radius: 12px;
+          border-bottom-right-radius: 12px;
+          z-index: 1000;
+      }
+  
+      .sidebar h4 {
+          text-align: center;
+          padding-bottom: 20px;
+          border-bottom: 1px solid rgba(255,255,255,0.2);
+          margin-bottom: 20px;
+          font-weight: 600;
+          text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+      }
+  
+      .sidebar a {
+          color: #e3f2fd;
+          text-decoration: none;
+          display: block;
+          padding: 12px 20px;
+          transition: 0.3s;
+          border-radius: 8px;
+          margin: 4px 10px;
+          position: relative;
+          overflow: hidden;
+      }
+  
+      .sidebar a:hover {
+          background: rgba(255, 255, 255, 0.15);
+          color: #ffffff;
+          transform: translateX(5px);
+          box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+      }
+  
+      .sidebar a::before {
+          content: '';
+          position: absolute;
+          top: 0;
+          left: -100%;
+          width: 100%;
+          height: 100%;
+          background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+          transition: left 0.5s;
+      }
+  
+      .sidebar a:hover::before {
+          left: 100%;
+      }
+  
+      .dropdown-toggle {
+          cursor: pointer;
+          position: relative;
+      }
+  
+      .dropdown-toggle::after {
+          content: "\f107";
+          font-family: "Font Awesome 6 Free";
+          font-weight: 900;
+          position: absolute;
+          right: 20px;
+          top: 50%;
+          transform: translateY(-50%);
+          transition: transform 0.3s ease;
+      }
+  
+      .dropdown.open > .dropdown-toggle::after {
+          transform: translateY(-50%) rotate(180deg);
+      }
+  
+      .submenu {
+          max-height: 0;
+          overflow: hidden;
+          transition: max-height 0.3s ease;
+          background: rgba(255, 255, 255, 0.1);
+          border-radius: 8px;
+          margin: 0 10px 10px;
+          backdrop-filter: blur(10px);
+      }
+  
+      .dropdown.open .submenu {
+          max-height: 500px;
+      }
+  
+      .submenu a {
+          padding-left: 40px;
+          color: #e3f2fd;
+          font-size: 0.9rem;
+      }
+  
+      .main-content {
+          margin-left: 260px;
+          padding: 30px;
+          position: relative;
+          z-index: 1;
+          min-height: 100vh;
+      }
+  
+      @media (max-width: 768px) {
+          .sidebar {
+              position: relative;
+              width: 100%;
+              height: auto;
+              border-radius: 0;
+          }
+          .main-content {
+              margin-left: 0;
+          }
+      }
+  
+      h2 {
+          color: #1e3c72;
+          font-weight: 600;
+          text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+          margin-bottom: 30px;
+          position: relative;
+      }
+  
+      h2::after {
+          content: '';
+          position: absolute;
+          bottom: -10px;
+          left: 0;
+          width: 60px;
+          height: 3px;
+          background: linear-gradient(90deg, #1e3c72, transparent);
+          border-radius: 2px;
+      }
+  
+      .btn-primary,
+      .btn-success,
+      .btn-outline-success {
+          background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%) !important;
+          border: none !important;
+          color: white !important;
+          border-radius: 10px;
+          transition: all 0.3s ease;
+          box-shadow: 0 4px 8px rgba(30, 60, 114, 0.3);
+      }
+  
+      .btn-outline-success:hover {
+          background: linear-gradient(135deg, #152a5a 0%, #1e3c72 100%) !important;
+          transform: translateY(-2px);
+          box-shadow: 0 6px 12px rgba(30, 60, 114, 0.4);
+      }
+  
+      .table {
+          background: rgba(255, 255, 255, 0.95);
+          border: none;
+          border-radius: 15px;
+          overflow: hidden;
+          box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+          backdrop-filter: blur(10px);
+      }
+  
+      .table thead {
+          background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+          color: white;
+      }
+  
+      .table thead th {
+          border: none;
+          padding: 15px;
+          font-weight: 600;
+          text-shadow: 0 1px 2px rgba(0,0,0,0.3);
+      }
+  
+      .table tbody tr:hover {
+          background: rgba(30, 60, 114, 0.1);
+          transform: translateY(-2px);
+          transition: all 0.3s ease;
+          box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+      }
+  
+      .table tbody td {
+          border: none;
+          border-bottom: 1px solid rgba(0,0,0,0.1);
+          padding: 12px 15px;
+          vertical-align: middle;
+      }
+  
+      .table tbody tr:last-child td {
+          border-bottom: none;
+      }
+  
+      .form-control {
+          border: 2px solid rgba(30, 60, 114, 0.3);
+          border-radius: 10px;
+          background: rgba(255, 255, 255, 0.9);
+          transition: all 0.3s ease;
+      }
+  
+      .form-control:focus {
+          box-shadow: 0 0 0 3px rgba(30, 60, 114, 0.2);
+          border-color: #1e3c72;
+          background: white;
+      }
+  
+      .btn-warning {
+          background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+          border: none;
+          color: white;
+          border-radius: 8px;
+          transition: all 0.3s ease;
+          box-shadow: 0 4px 8px rgba(30, 60, 114, 0.3);
+      }
+  
+      .btn-warning:hover {
+          background: linear-gradient(135deg, #152a5a 0%, #1e3c72 100%);
+          transform: translateY(-2px);
+          box-shadow: 0 6px 12px rgba(30, 60, 114, 0.4);
+      }
+  
+      .btn-danger {
+          background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+          border: none;
+          color: white;
+          border-radius: 8px;
+          transition: all 0.3s ease;
+          box-shadow: 0 4px 8px rgba(30, 60, 114, 0.3);
+      }
+  
+      .btn-danger:hover {
+          background: linear-gradient(135deg, #152a5a 0%, #1e3c72 100%);
+          transform: translateY(-2px);
+          box-shadow: 0 6px 12px rgba(30, 60, 114, 0.4);
+      }
+  
+      .alert-info {
+          background: linear-gradient(135deg, rgba(30, 60, 114, 0.9) 0%, rgba(42, 82, 152, 0.9) 100%);
+          color: white;
+          border: none;
+          border-radius: 10px;
+          backdrop-filter: blur(10px);
+          box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+      }
+  
+      .modal-content {
+          border-radius: 15px;
+          border: none;
+          box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+          background: rgba(255, 255, 255, 0.95);
+          backdrop-filter: blur(10px);
+      }
+  
+      .modal-header {
+          background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+          color: white;
+          border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+          border-radius: 15px 15px 0 0;
+      }
+  
+      .modal-footer {
+          border-top: 1px solid rgba(0, 0, 0, 0.1);
+          border-radius: 0 0 15px 15px;
+          background: rgba(255, 255, 255, 0.9);
+      }
+  
+      /* Enhanced Card Styling */
+      .content-card {
+          background: rgba(255, 255, 255, 0.95);
+          border-radius: 15px;
+          padding: 25px;
+          margin-bottom: 20px;
+          box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+          backdrop-filter: blur(10px);
+          border: 1px solid rgba(255, 255, 255, 0.2);
+      }
+  
+      .stats-card {
+          background: linear-gradient(135deg, rgba(30, 60, 114, 0.9) 0%, rgba(42, 82, 152, 0.9) 100%);
+          color: white;
+          border-radius: 15px;
+          padding: 20px;
+          margin-bottom: 20px;
+          text-align: center;
+          box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+          backdrop-filter: blur(10px);
+      }
+  
+      .stats-number {
+          font-size: 2rem;
+          font-weight: bold;
+          margin-bottom: 5px;
+      }
+  
+      .stats-label {
+          font-size: 0.9rem;
+          opacity: 0.9;
+      }
+    </style>
+</head>
+<body>
+
+<!-- Animated Background Elements -->
+<div class="bg-elements">
+  <div class="floating-shape shape-1"></div>
+  <div class="floating-shape shape-2"></div>
+  <div class="floating-shape shape-3"></div>
+</div>
+
+<div class="sidebar">
+    <h4>
+        <a href="{% url 'dashboard' %}" class="text-decoration-none text-white">
+          <i class="fa fa-tachometer-alt"></i> Dashboard
+        </a>
+      </h4>
+      
+
+    <div class="dropdown">
+        <a class="dropdown-toggle" onclick="toggleMenu(this)"> <i class="fa fa-plus-square"></i> Tambah Data </a>
+        <div class="submenu">
+            <a href="{% url 'tambah_barang' %}"><i class="fa fa-box"></i> Tambah Nama Bahan Baku</a>
+            <a href="{% url 'supplier_list' %}"><i class="fa fa-truck"></i> Tambah Nama Suplier</a>
+            <a href="{% url 'tambah_quality' %}"><i class="fa fa-star"></i> Tambah Nama Quality</a>
+            <a href="{% url 'tambah_produksi' %}"><i class="fa fa-industry"></i> Tambah Nama Produksi</a>
+            <a href="{% url 'tambah_pembeli' %}"><i class="fa fa-users"></i> Tambah Nama Pembeli</a>
+        </div>
+    </div>
+
+    <div class="dropdown">
+        <a class="dropdown-toggle" onclick="toggleMenu(this)"> <i class="fa fa-list"></i> Daftar Data </a>
+        <div class="submenu">
+            <a href="{% url 'daftar_barang' %}"><i class="fa fa-boxes"></i> Daftar Bahan Baku</a>
+            <a href="{% url 'daftar_supplier' %}"><i class="fa fa-truck-moving"></i> Daftar Suplier</a>
+            <a href="{% url 'daftar_quality' %}"><i class="fa fa-certificate"></i> Daftar Quality</a>
+            <a href="{% url 'daftar_produksi' %}"><i class="fa fa-cogs"></i> Daftar Produksi</a>
+            <a href="{% url 'daftar_pembeli' %}"><i class="fa fa-users"></i> Daftar Pembeli</a>
+        </div>
+    </div>
+
+    <div class="dropdown">
+        <a class="dropdown-toggle" onclick="toggleMenu(this)"> <i class="fa fa-upload"></i> Tambah Transaksi </a>
+        <div class="submenu">
+            <a href="{% url 'tambah_barang_masuk' %}"><i class="fa fa-arrow-down"></i> Bahan Baku Masuk</a>
+            <a href="{% url 'tambah_barang_keluar' %}"><i class="fa fa-arrow-up"></i> Proses Produksi</a>
+            <a href="{% url 'tambah_hasil_produksi' %}"><i class="fa fa-check-square"></i> Hasil Produksi</a>
+        </div>
+    </div>
+
+    <div class="dropdown">
+        <a class="dropdown-toggle" onclick="toggleMenu(this)"> <i class="fa fa-chart-bar"></i> Bahan Baku </a>
+        <div class="submenu">
+            <a href="{% url 'daftar_barang_masuk' %}"><i class="fa fa-arrow-down"></i> Bahan Baku Masuk</a>
+            <a href="{% url 'daftar_barang_keluar' %}"><i class="fa fa-arrow-up"></i> Proses Produksi Bahan Baku</a>
+            <a href="{% url 'daftar_hasil_produksi' %}"><i class="fa fa-calendar-alt"></i> Hasil Produksi Barang Jadi </a>
+        </div>
+    </div>
+
+    <div class="dropdown">
+        <a class="dropdown-toggle" onclick="toggleMenu(this)"> <i class="fa fa-calendar"></i> Rekap Bahan Baku </a>
+        <div class="submenu">
+            <a href="{% url 'rekap_barang_masuk' %}"><i class="fa fa-arrow-down"></i> Rekap Bahan Baku Masuk</a>
+            <a href="{% url 'rekap_barang_keluar' %}"><i class="fa fa-arrow-up"></i> Rekap Proses Produksi Bahan Baku</a>
+            <a href="{% url 'rekap_bulanan_hasil' %}"><i class="fa fa-calendar-alt"></i> Rekap Hasil Produksi</a>
+            <a href="{% url 'rekap_bulan_penjualan' %}"><i class="fa fa-calendar-alt"></i> Rekap Penjualan</a>
+        </div>
+    </div>
+<div class="dropdown">
+    <a class="dropdown-toggle" onclick="toggleMenu(this)">
+        <i class="fa fa-shopping-cart"></i> Penjualan
+    </a>
+    <div class="submenu">
+        <a href="{% url 'tambah_penjualan' %}">
+            <i class="fa fa-plus-circle"></i> Tambah Penjualan
+        </a>
+        <a href="{% url 'daftar_penjualan' %}">
+            <i class="fa fa-list-alt"></i> Daftar Penjualan
+        </a>
+    </div>
+</div>
+    <div class="dropdown">
+        <a class="dropdown-toggle" onclick="toggleMenu(this)"> <i class="fa fa-warehouse"></i> Stock </a>
+        <div class="submenu">
+            <a href="{% url 'daftar_stok_proses' %}"><i class="fa fa-tasks"></i> Sisa Stock Proses Produksi Bahan Baku</a>
+            <a href="{% url 'daftar_stok' %}"><i class="fa fa-box-open"></i> Sisa Stock Bahan Baku</a>
+            <a href="{%url 'daftar_stok_hasil_produksi'%}"><i class="fa fa-check-square"></i> Sisa Stock Barang Jadi</a>
+        </div>
+    </div>
+    <div class="dropdown">
+        <a class="dropdown-toggle" onclick="toggleMenu(this)">
+          <i class="fa fa-user-circle"></i> Akun
+        </a>
+        <div class="submenu">
+          <a href="{% url 'register_user' %}"><i class="fa fa-user-plus"></i> Buat Akun</a>
+          <a href="{% url 'logout' %}"><i class="fa fa-sign-out-alt"></i> Logout</a>
+        </div>
+      </div>
+</div>
+
+<!-- Main Content -->
+<div class="main-content" data-aos="fade-up" data-aos-duration="800">
+  <h2 data-aos="fade-down" data-aos-delay="100"> <i class="fa fa-truck-moving me-3"></i>Daftar Supplier</h2>
+  <table class="table table-striped table-bordered" data-aos="zoom-in" data-aos-delay="200">
+      <thead>
+          <tr>
+              <th>No</th>
+              <th>Nama Supplier</th>
+              <th>Aksi</th>
+          </tr>
+      </thead>
+      <tbody>
+          {% for s in suppliers %}
+          <tr data-aos="fade-up" data-aos-delay="{{ forloop.counter0|add:1 }}00">
+              <td>{{ forloop.counter }}</td>
+              <td>{{ s.nama_supplier }}</td>
+              <td>
+                  <button class="btn btn-warning btn-sm" onclick="editPopup({{ s.id }}, '{{ s.nama_supplier }}')">Edit</button>
+                  <button class="btn btn-danger btn-sm" onclick="hapusPopup({{ s.id }}, '{{ s.nama_supplier }}')">Hapus</button>
+              </td>
+          </tr>
+          {% endfor %}
+      </tbody>
+  </table>
+</div>
+
+
+    <!-- Modal Edit -->
+    <div class="modal fade" id="editModal" tabindex="-1" aria-hidden="true">
+      <div class="modal-dialog">
+        <form method="POST" id="editForm">
+            {% csrf_token %}
+            <div class="modal-content">
+              <div class="modal-header">
+                <h5 class="modal-title">Edit Supplier</h5>
+              </div>
+              <div class="modal-body">
+                <input type="text" class="form-control" name="nama_supplier" id="editNamaSupplier" required>
+              </div>
+              <div class="modal-footer">
+                <button type="submit" class="btn btn-primary">Simpan</button>
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Batal</button>
+              </div>
+            </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Modal Hapus -->
+    <div class="modal fade" id="hapusModal" tabindex="-1" aria-hidden="true">
+      <div class="modal-dialog">
+        <form method="POST" id="hapusForm">
+            {% csrf_token %}
+            <div class="modal-content">
+              <div class="modal-header">
+                <h5 class="modal-title">Konfirmasi Hapus</h5>
+              </div>
+              <div class="modal-body">
+                <p>Apakah kamu yakin ingin menghapus supplier <strong id="namaHapus"></strong>?</p>
+              </div>
+              <div class="modal-footer">
+                <button type="submit" class="btn btn-danger">Hapus</button>
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Batal</button>
+              </div>
+            </div>
+        </form>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        function editPopup(id, nama) {
+            const modal = new bootstrap.Modal(document.getElementById('editModal'));
+            document.getElementById('editNamaSupplier').value = nama;
+            document.getElementById('editForm').action = `/Suplier/edit/${id}/`;
+            modal.show();
+        }
+
+
+
+        function hapusPopup(id, nama) {
+            const modal = new bootstrap.Modal(document.getElementById('hapusModal'));
+            document.getElementById('hapusForm').action = `/Suplier/delete/${id}/`;
+            document.getElementById('namaHapus').innerText = nama;
+            modal.show();
+        }
+    </script>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- AOS JS -->
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+<script>
+// Initialize AOS
+AOS.init({
+    duration: 800,
+    easing: 'ease-in-out',
+    once: true,
+    offset: 100
+});
+
+function toggleMenu(element) {
+    const parent = element.parentElement;
+    parent.classList.toggle('open');
+
+    // Close other open dropdowns
+    document.querySelectorAll('.dropdown').forEach(drop => {
+        if (drop !== parent) {
+            drop.classList.remove('open');
+        }
+    });
+
+    // Save dropdown state to localStorage
+    saveDropdownState();
+}
+
+// Function to save dropdown state to localStorage
+function saveDropdownState() {
+    const dropdowns = document.querySelectorAll('.dropdown');
+    const openDropdowns = [];
+    
+    dropdowns.forEach((dropdown, index) => {
+        if (dropdown.classList.contains('open')) {
+            openDropdowns.push(index);
+        }
+    });
+    
+    localStorage.setItem('sidebarDropdownState', JSON.stringify(openDropdowns));
+}
+
+// Function to restore dropdown state from localStorage
+function restoreDropdownState() {
+    const savedState = localStorage.getItem('sidebarDropdownState');
+    if (savedState) {
+        const openDropdowns = JSON.parse(savedState);
+        const dropdowns = document.querySelectorAll('.dropdown');
+        
+        openDropdowns.forEach(index => {
+            if (dropdowns[index]) {
+                dropdowns[index].classList.add('open');
+            }
+        });
+    }
+}
+
+// Restore dropdown state when page loads
+document.addEventListener('DOMContentLoaded', function() {
+    restoreDropdownState();
+});
+</script>
+</body>
+</html>
